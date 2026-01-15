@@ -7,9 +7,9 @@ import streamlit as st
 
 st.title("課題アプリその１")
 
-st.write("## Webアプリ概要: 2種類の専門家による回答生成アプリ")
+st.write("#### Webアプリ概要: 2種類の専門家による回答生成アプリ")
 st.write("このWebアプリは、優秀なファッションスタイリストと医療の専門家、2種類の専門家による回答を生成するアプリです。") 
-st.write("## 操作方法: ボダンで選択した動作モードに応じた質問を入力し、回答を得る")
+st.write("#### 操作方法: ボダンで選択した動作モードに応じた質問を入力し、回答を得る")
 st.write("##### 動作モードA: 優秀なファッションスタイリストによる回答 ")
 st.write("入力フォームにテキストを入力し、「実行」ボタンを押すことで回答ができます。")
 st.write("##### 動作モードB: 医療の専門家による回答")
@@ -27,29 +27,29 @@ if selected_item == "優秀なファッションスタイリストによる回�
 
     from langchain_openai import ChatOpenAI
 
-    from langchain.schema import SystemMessage, HumanMessage
+    from langchain_core.messages import SystemMessage, HumanMessage
 
     llm = ChatOpenAI(model_name="gpt-4o-mini", temperature=0)
 
     messages = [
         SystemMessage(content="あなたは優秀なファッションスタイリストです。"),
-        HumanMessage(content="" + input_message),
+        HumanMessage(content=input_message),
     ]
 
-    result = llm(messages)
+    result = llm.invoke(messages)
 
 else:
     input_message = st.text_input(label="テキストを入力してください。")
 
     from langchain_openai import ChatOpenAI
 
-    from langchain.schema import SystemMessage, HumanMessage
+    from langchain_core.messages import SystemMessage, HumanMessage
 
     llm = ChatOpenAI(model_name="gpt-4o-mini", temperature=0)
 
     messages = [
         SystemMessage(content="あなたは医療の専門家です。"),
-        HumanMessage(content="" + input_message),
+        HumanMessage(content=input_message),
     ]
 
     result = llm(messages)
